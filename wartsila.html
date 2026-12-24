@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="assets/logonew.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Peralta&family=Quicksand:wght@300..700&display=swap"
+        rel="stylesheet">
+    <link href="style.css" rel="stylesheet" type="text/css" />
+    <script src="script.js" defer></script>
+
+    <title>Zayna Sayyed</title>
+</head>
+
+<body>
+
+    <center>
+        <nav class="nav">
+            <a href="index.html#intro"><img src="assets/logonew.png" alt="Logo" height="50"
+                    style="float: left; position: relative; margin-right: 10px; bottom:10px; margin-bottom: -30px"></a>
+            <a href="index.html#portfolio">PORTFOLIO</a>
+            <a href="index.html#experience">EXPERIENCE</a>
+            <a href="index.html#art">ART</a>
+            <a href="index.html#aboutme">ABOUT ME</a>
+            <a href="index.html#contact">CONTACT</a>
+        </nav>
+    </center>
+    <br><br><br><br><br>
+
+    <div class="projTitle">
+        <div class="inner">
+            <br><br><br><br>
+            <h1>Wärtsilä</h1>
+            <p>AI-Assisted Naval Compliance Dashboard - Senior Capstone Project<br>
+                Role: Frontend Developer<br>
+                Aug - Dec 2026</p>
+        </div>
+        <img src="assets/wartsilalogo.png" alt="Wärtsilä logo" width="200">
+    </div>
+
+    <div class="skills">
+        <h2>Skills</h2>
+        <div class="skillItem">AI-Assisted Development</div>
+        <div class="skillItem">Front-End Development</div>
+        <div class="skillItem">React</div>
+        <div class="skillItem">AI Agent Design</div>
+        <div class="skillItem">Neo4j</div>
+        <div class="skillItem">Databricks</div>
+        <div class="skillItem">Human-in-the-Loop Design</div>
+        <br><br><br>
+    </div>
+
+    <div class="project-body">
+        <br><br><br>
+        <div class="ProjSection">
+            <h2>Project Description</h2>
+            <p>
+                For our senior capstone project, we worked with Wärtsilä, a global leader in marine and energy
+                technology, to design an AI-assisted naval compliance dashboard. The platform helps compliance teams
+                assess approved security plans against frameworks such as ABRO 2026, NIST 800-171, Def Stan 05-138, and
+                ANSSI.
+                <br><br>
+                Users upload a System Security Plan, then a pipeline of specialized AI agents reads the document,
+                retrieves applicable requirements from a Neo4j knowledge graph, maps evidence to requirements,
+                identifies
+                gaps, calculates coverage, recommends fixes, and creates a review-ready report. Every finding is tied to
+                the exact plan quote, section, and page, and a human reviewer must accept, reject, or override the
+                result.
+            </p>
+        </div>
+
+        <div class="ProjSection">
+            <h2>Understanding the Problem</h2>
+            <p>
+                Naval compliance teams currently review security plans by hand. A single framework can contain hundreds
+                of requirements, and the same evidence may be reviewed again for each country or framework. This makes
+                the process slow, inconsistent, difficult to trace, and dependent on expert interpretation.
+            </p>
+            <ul>
+                <li>ABRO 2026 alone contains 445 requirements.</li>
+                <li>Manual review takes days and can produce different answers from different reviewers.</li>
+                <li>Spreadsheets and checklists still require people to find evidence and explain the reasoning.</li>
+                <li>General AI chatbots can invent answers, lack citations, and cannot be audited reliably.</li>
+            </ul>
+            <p>
+                The tool needed to be fast and consistent without replacing the compliance officer. It had to show where
+                each conclusion came from, distinguish evidence from plans or intentions, and make human review an
+                explicit part of the workflow.
+            </p>
+        </div>
+
+        <div class="ProjSection">
+            <h2>Methodology</h2>
+            <p>
+                We built the system as a sequence of nine small, testable agents rather than one large AI call. A
+                Collaboration Agent coordinates the pipeline, which reads a PDF, DOCX, or TXT plan into individual
+                statements, retrieves requirements from Neo4j, maps statements to requirements, reasons about the
+                evidence, scores coverage, identifies gaps, recommends fixes, and generates a report.
+            </p>
+            <ul>
+                <li><strong>Collaboration:</strong> chats with the user and coordinates the other agents.</li>
+                <li><strong>Document Analysis:</strong> extracts security statements with page and section citations.
+                </li>
+                <li><strong>Ontology Retrieval:</strong> pulls framework requirements and related evidence types.</li>
+                <li><strong>Requirement Mapping:</strong> matches statements to applicable requirements.</li>
+                <li><strong>Compliance Reasoning:</strong> labels evidence as compliant, partial, non-compliant, or
+                    insufficient evidence.</li>
+                <li><strong>Coverage Assessment:</strong> scores compliance for each domain and overall.</li>
+                <li><strong>Gap Analysis:</strong> explains what evidence is missing.</li>
+                <li><strong>Recommendations:</strong> proposes fixes with clear completion criteria.</li>
+                <li><strong>Report Generation:</strong> produces PDF, Markdown, and JSON outputs.</li>
+            </ul>
+            <p>
+                The React dashboard communicates with a Python backend and FastAPI endpoints. Databricks stores the
+                documents and runs model serving, while Neo4j holds the compliance knowledge graph. Each agent saves its
+                output so a run can resume after an error and every result can be traced back.
+            </p>
+
+            <p>Below is a diagram of the overall system architecture:</p>
+            <img src="assets/wartsila_plan.png" alt="System architecture diagram" width="600">
+        </div>
+
+        <div class="ProjSection">
+            <h2>Design Decisions</h2>
+            <p>
+                The system combines semantic search with a knowledge graph, using GraphRAG to retrieve the exact
+                requirement text rather than relying on the model's memory. One-step agents keep the pipeline easier to
+                inspect, test, and recover when a stage fails.
+            </p>
+            <ul>
+                <li><strong>Rules + AI:</strong> code rules double-check model conclusions, and planned work never
+                    counts
+                    as compliant evidence.</li>
+                <li><strong>Explainability:</strong> every finding cites the source quote, section, and page.</li>
+                <li><strong>Human review:</strong> a reviewer can accept, reject, or override a finding, and each action
+                    is logged.</li>
+                <li><strong>Privacy:</strong> document text remains in the sponsor's Databricks environment and is
+                    treated
+                    as data, never as instructions.</li>
+            </ul>
+
+            <p>Below is a snapshot of our Figma Make prototype:</p>
+            <img src="assets/wartsila_figma.png" alt="Figma prototype snapshot" width="600">
+        </div>
+
+        <div class="ProjSection">
+            <h2>Final Product</h2>
+            <p>
+                The final product is a full-stack naval compliance dashboard built with React, Python/FastAPI,
+                Neo4j, and Databricks. It lets compliance reviewers upload a System Security Plan, select one or more
+                frameworks, run an assessment, and see the overall score, coverage by domain, requirement-to-evidence
+                mappings, prioritized gaps, generated reports, and an AI compliance copilot. Findings remain
+                human-reviewed: reviewers can inspect the source evidence and accept, reject, or override a result.
+            </p>
+            <p>
+                Weekly meetings with our sponsor, combined with the project roadmap and testing plan, created a
+                continuous feedback loop. We regularly demonstrated progress, compared the system against the planned
+                milestones, and used sponsor feedback to decide what to change next. The sponsor approved the dashboard
+                layout and gave positive feedback on the direction, while also requesting changes such as light mode,
+                a completed report agent, and connection to real Databricks data. Those conversations allowed us to
+                refine the product throughout the semester instead of waiting until the end to discover mismatches.
+            </p>
+            <p>
+                The screenshots below show some key aspects of the final product.
+            </p>
+
+            <div class="boba-carousel wartsila-carousel" role="region" aria-roledescription="carousel"
+                aria-label="Wärtsilä final product screenshots">
+                <div class="boba-gallery" tabindex="0" aria-label="Scrollable Wärtsilä screenshot gallery">
+                    <figure>
+                        <img src="assets/wartsila_user_guide_navigation.png"
+                            alt="Wärtsilä portal navigation with assessment run selection and document upload">
+                        <figcaption><strong>Assessment Navigation and Document Upload</strong></figcaption>
+                    </figure>
+                    <figure>
+                        <img src="assets/wartsila_user_guide_overview.png"
+                            alt="Wärtsilä compliance overview with coverage score, domain scores, and requirement counts">
+                        <figcaption><strong>Compliance Overview</strong></figcaption>
+                    </figure>
+                    <figure>
+                        <img src="assets/wartsila_user_guide_evidence.png"
+                            alt="Wärtsilä evidence-by-section view for an uploaded security plan">
+                        <figcaption><strong>Evidence by Section</strong></figcaption>
+                    </figure>
+                    <figure>
+                        <img src="assets/wartsila_user_guide_gap_summary.png"
+                            alt="Wärtsilä gap summary cards for all gaps, not met, no evidence, and partly met">
+                        <figcaption><strong>Gap Summary</strong></figcaption>
+                    </figure>
+                    <figure>
+                        <img src="assets/wartsila_user_guide_gap_detail.png"
+                            alt="Wärtsilä gap detail with requirement, missing evidence, and recommendation">
+                        <figcaption><strong>Gap Details and Remediation</strong></figcaption>
+                    </figure>
+                    <figure>
+                        <img src="assets/wartsila_user_guide_review.png"
+                            alt="Wärtsilä human review controls for accepting, rejecting, or overriding a finding">
+                        <figcaption><strong>Human Review</strong></figcaption>
+                    </figure>
+                    <figure>
+                        <img src="assets/wartsila_user_guide_audit.png"
+                            alt="Wärtsilä audit trail showing the actor, action, target, and justification">
+                        <figcaption><strong>Audit Trail</strong></figcaption>
+                    </figure>
+                    <figure>
+                        <img src="assets/wartsila_user_guide_reports.png"
+                            alt="Wärtsilä reports page with PDF, JSON, and Markdown download options">
+                        <figcaption><strong>Generated Reports</strong></figcaption>
+                    </figure>
+                    <figure>
+                        <img src="assets/wartsila_user_guide_chat.png"
+                            alt="Wärtsilä compliance copilot answering a requirement question with cited evidence">
+                        <figcaption><strong>Compliance Copilot</strong></figcaption>
+                    </figure>
+                </div>
+                <div class="boba-carousel__controls">
+                    <button class="boba-carousel__arrow boba-carousel__previous" type="button"
+                        aria-label="Previous screenshot">‹</button>
+                    <button class="boba-carousel__arrow boba-carousel__next" type="button"
+                        aria-label="Next screenshot">›</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="ProjSection">
+            <h2>Results and Impact</h2>
+            <p>
+                The final prototype completed 12 validation runs across three sample plans and four frameworks. It
+                correctly identified which framework each plan was written for and produced zero unverified quotes
+                across
+                all runs.
+            </p>
+            <ul>
+                <li>883 requirements across four frameworks in one shared Neo4j knowledge graph.</li>
+                <li>445 ABRO requirements checked in a full assessment.</li>
+                <li>More than 4,800 possible evidence matches evaluated in a single run.</li>
+                <li>More than 700 automated tests supporting the pipeline.</li>
+                <li>A full ABRO assessment took about 53 minutes and approximately $0.90 in model cost.</li>
+            </ul>
+            <p>
+                The result is a traceable compliance report that reduces manual preparation and gives auditors a clear
+                record of what evidence was found, what is missing, and what should happen next. Certified assessors
+                still
+                make the final decision.
+            </p>
+        </div>
+
+        <div class="ProjSection">
+            <h2>Reflection</h2>
+            <p>
+                This experience was different from my other group projects because it allowed us to work with a
+                real-world client and build a product that could have a tangible impact on their workflow at the
+                industry level. It was
+                rewarding to see our ideas come to life and to receive feedback from professionals in the field. I
+                learned a lot about AI-assisted development and agentic coding, frontend design, and the importance of
+                clear communication
+                within a team.<br>
+
+                it was interesting to learn about the context surrounding naval compliance and the challenges faced by
+                compliance teams. I gained a deeper understanding of the complexities involved in ensuring security and
+                compliance in naval systems, and how technology can be leveraged to streamline these processes. <br><br>
+
+                Problem solving was a key aspect of this project, as we had to navigate various technical and design
+                challenges. From understang to problem, to getting the project set up and connected, and finding a
+                solution to optimize the overall workflow of our idea was quite time consuming, but it was a great
+                learning experience that was necessary to allow the development process to go smoothly. I learned how to
+                break down complex problems into manageable tasks and how to
+                collaborate effectively with my team to find solutions. <br><br>
+
+                Overall, this project has strengthened my skills and prepared me for future challenges in
+                software development and AI applications.
+            </p>
+        </div>
+
+        <div class="ProjSection">
+            <h2>Capstone Poster</h2>
+            <img src="assets/wartsilacapstone_poster.jpg" alt="Wärtsilä Capstone Poster" width="600">
+            <img src="assets/wartsila_team.jpeg" alt="Our capstone team at the expo!" width="600">
+        </div>
+
+        <div class="ProjSection">
+            <h2>Project Video</h2>
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/dF4VMQw5aeU?si=tMJlE8Zoqxjs3FjK"
+                title="YouTube video player" frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+        <center>
+            <p>CSCE 482 - Senior Capstone Design; Dr. Shreyas Kumar, Dr. Sandip Roy, Kari Lehtinen <br>Leenser Thomas,
+                Kevin
+                Chen, Emily
+                Kim, Zayna Sayyed</p>
+        </center>
+    </div>
+
+
+
+    <br><br>
+    <center>
+        <footer>
+            <p>Zayna Sayyed</p>
+            <script>
+                document.currentScript.previousElementSibling.textContent = `Zayna Sayyed ${new Date().getFullYear()}`;
+            </script>
+            <a href="https://www.linkedin.com/in/zayna-sayyed/" target="_blank"><img
+                    src="https://img.icons8.com/ios11/512/linkedin.png" height="50"></a>
+            <a href="https://github.com/zzayyna" target="_blank"><img
+                    src="https://www.freeiconspng.com/thumbs/github-logo-icon/github-logo-icon-5.png" height="50"></a>
+            <a href="https://www.instagram.com/by.zzayyna/" target="_blank"><img
+                    src="https://cdn.freebiesupply.com/images/large/2x/instagram-logo-black-transparent.png"
+                    height="50"></a>
+        </footer>
+    </center>
+</body>
+
+</html>

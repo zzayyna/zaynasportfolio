@@ -12,10 +12,10 @@
     <link href="style.css" rel="stylesheet" type="text/css" />
     <script src="script.js" defer></script>
 
-    <title>Zayna Sayyed</title>
+    <title>Zayna Sayyed - 7tea3</title>
 </head>
 
-<body>
+<body class="bobashop-project">
 
     <center>
         <nav class="nav">
@@ -34,8 +34,8 @@
         <div class="inner">
             <br><br><br><br>
             <h1>7tea3</h1>
-            <p>Software Engineering<br>
-                Role: Front End Developer<br>
+            <p>Boba Shop POS & Management System<br>
+                Role: Front End Developer & Usability Testing<br>
                 Sep 2025 - Dec 2025</p>
         </div>
         <img src="assets/7tea3logo.png" alt="7tea3 Logo" width="600">
@@ -44,25 +44,28 @@
     <div class="skills">
         <h2>Skills</h2>
         <div class="skillItem">
-            Full Stack Development
+            React
         </div>
         <div class="skillItem">
-            React
+            JavaScript
+        </div>
+        <div class="skillItem">
+            HTML/CSS
+        </div>
+        <div class="skillItem">
+            Express
         </div>
         <div class="skillItem">
             PostgreSQL
         </div>
         <div class="skillItem">
-            AI Assisted Development
+            REST APIs
         </div>
         <div class="skillItem">
-            Iterative Development
+            Agile Scrum
         </div>
         <div class="skillItem">
             Usability Testing
-        </div>
-        <div class="skillItem">
-            Agile Workflows
         </div>
         <div class="skillItem">
             Digital Accessibility
@@ -75,17 +78,424 @@
         <div class="ProjSection">
             <h2>Project Description</h2>
             <p>
-                THIS PAGE IS UNDER DEVELOPMENT
+                7tea3 is a full-stack point-of-sale and management system built for a bubble tea shop. Our six-person
+                team developed a centralized system that connects customer ordering, cashier operations, kitchen
+                fulfillment, and store management through one database.
+                <br><br>
+                The project followed an Agile Scrum process across three development sprints. I contributed to the
+                front-end experience for the kiosk and cashier views, designed accessibility accommodations, and helped
+                conduct usability studies that informed iterative improvements.
             </p>
+
+            <p><strong>The Problem:</strong>
+                Customers could only place orders at the register, which made service vulnerable to register failures
+                and long order backups. Store operations and sales data were also disconnected, making it harder for
+                employees and managers to respond quickly or maintain consistent information.
+                <br><br>
+                <b>The Goal:</b> create a reliable, centralized system that supports self-service ordering, efficient
+                employee workflows, real-time kitchen updates, and manager oversight from one source of truth.
+            </p>
+
+
+            <div class="ProjSection">
+                <h2>Research & User Needs</h2>
+                <p>
+                    We began by observing a real boba shop kiosk flow and documenting click count, task time, and
+                    friction
+                    points. The study showed that simple tasks were manageable, but promotions, long drink names,
+                    unresponsive screens, and inefficient scrolling created unnecessary steps.
+                    <br><br>
+                    We also defined user stories for customers, cashiers, kitchen staff, and managers. Accessibility was
+                    central to the design, so we considered three personas:
+                </p>
+                <ul>
+                    <li><b>Maria:</b> a bilingual customer who needs clear labels and in-browser translation.</li>
+                    <li><b>Lea:</b> a customer with limited mobility who benefits from fewer clicks and close-proximity
+                        controls.</li>
+                    <li><b>Vishnu:</b> a customer with low vision who needs scalable text, high contrast, and audio
+                        support.
+                    </li>
+                </ul>
+
+                <p>
+                    The system uses a shared PostgreSQL database as the source of truth. React interfaces connect to
+                    Express APIs, allowing menu data, orders, inventory, reports, and employee actions to stay
+                    synchronized
+                    across the application.
+                </p>
+                <ul>
+                    <li><b>Customer kiosk:</b> clear labels, large buttons, minimal navigation, and independent
+                        ordering.
+                    </li>
+                    <li><b>Cashier POS:</b> faster item selection and drink customization.</li>
+                    <li><b>Kitchen view:</b> active orders presented in real time.</li>
+                    <li><b>Manager dashboard:</b> reports, inventory controls, menu management, and performance
+                        visualizations.</li>
+                </ul>
+            </div>
+
+            <div class="ProjSection">
+                <h2>Database Development</h2>
+                <p>
+                    We built the database around six core entities:
+                </p>
+                <ul>
+                    <li><b>Employees:</b> roles, permissions, and employee information.</li>
+                    <li><b>Menu Items:</b> base drinks, customizations, pricing, and categories.</li>
+                    <li><b>Inventory:</b> ingredient stock, units, and pricing.</li>
+                    <li><b>Orders:</b> order history, totals, and the employee who processed each sale.</li>
+                    <li><b>Order Summary:</b> drink-level details, customizations, and order connections.</li>
+                    <li><b>Ingredients:</b> which ingredients each menu item requires and in what amount.</li>
+                </ul>
+                <img src="assets/bobashop_uml.png" alt="UML Diagram for our database design" height="200px">
+                <p>
+                    The main challenge we discussed while building this design was figuring out how to efficiently group
+                    and
+                    identify menu items and their counts within orders, while still maintaining their relationship to
+                    inventory. In other words, we needed to know how many of each ingredient was used in each order,
+                    while
+                    also being able to see which menu items were ordered and their customizations. As shown in the UML
+                    diagram, we solved this by creating joint tables to connect the relevant entities and by creating a
+                    combo_id, which allowed us to group menu items and their customizations together while still
+                    maintaining
+                    their relationship to the inventory. This design allowed us to efficiently track ingredient usage
+                    and
+                    menu item counts, while also providing a clear view of the order history and details.
+                </p>
+            </div>
+
+            <div class="ProjSection">
+                <h2>Figma Wireframes</h2>
+                <p>
+                    We used Figma to translate the product requirements into wireframes with a consistent interface
+                    across
+                    the kiosk,
+                    cashier, kitchen, and manager views. The wireframes emphasized clear hierarchy, large controls,
+                    predictable navigation, and a linear ordering flow so customers could complete tasks independently.
+                    We then used usability feedback to refine the layout before implementing the final React interfaces.
+                </p>
+                <img src="assets/bobashop_wireframes.png"
+                    alt="Figma wireframes for kiosk, cashier, kitchen, and manager views" width="300px">
+            </div>
+
+            <div class="ProjSection">
+                <h2>Sprint 1: Building the MVP</h2>
+                <p>
+                    Sprint 1 focused on planning, database setup, backend development, and a working minimum viable
+                    product.
+                    We configured the React frontend, Node.js and Express backend, and PostgreSQL database, then
+                    connected
+                    APIs for menu retrieval and order submission.
+                    <br><br>
+                    By the end of the sprint, the core views had working functionality:
+                </p>
+                <ul>
+                    <li>Customer kiosk with menu browsing and order submission.</li>
+                    <li>Cashier POS with order entry and database interaction.</li>
+                    <li>Manager and menu views with CRUD operations.</li>
+                    <li>Kitchen view with active order information.</li>
+                </ul>
+                <p>
+                    Our team also established a repeatable scrum process, clear task ownership, and regular meetings
+                    that
+                    reduced merge conflicts and kept the work organized.
+                    <br><br>
+                    We started by conducting Taco Bell kiosk research to understand real ordering behavior before
+                    developing
+                    our
+                    own flow, focusing on three main tasks with the customer kiosk. These observations influenced our
+                    decisions
+                    to simplify labels, reduce unnecessary screens, and make navigation more direct.
+                </p>
+                <div style="overflow-x: auto;">
+                    <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
+                        <thead>
+                            <tr>
+                                <th scope="col" style="border: 1px solid #000; padding: 8px; text-align: left;">Task
+                                </th>
+                                <th scope="col" style="border: 1px solid #000; padding: 8px; text-align: left;">Clicks
+                                </th>
+                                <th scope="col" style="border: 1px solid #000; padding: 8px; text-align: left;">Time on
+                                    Task
+                                </th>
+                                <th scope="col" style="border: 1px solid #000; padding: 8px; text-align: left;">
+                                    Reflection
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="border: 1px solid #000; padding: 8px;">Task 1</td>
+                                <td style="border: 1px solid #000; padding: 8px;">20</td>
+                                <td style="border: 1px solid #000; padding: 8px;">39 seconds</td>
+                                <td style="border: 1px solid #000; padding: 8px;">This task was not complicated and was
+                                    simple to carry out using the instructions on the kiosk. Since it was only one drink
+                                    with little customization, it was easier. The drink names should be shorter so users
+                                    can
+                                    read them easily.</td>
+                            </tr>
+                            <tr>
+                                <td style="border: 1px solid #000; padding: 8px;">Task 2</td>
+                                <td style="border: 1px solid #000; padding: 8px;">21</td>
+                                <td style="border: 1px solid #000; padding: 8px;">38 seconds</td>
+                                <td style="border: 1px solid #000; padding: 8px;">Ordering the combo was straightforward
+                                    because it was easy to choose the combo, make substitutions or changes, and check
+                                    out.
+                                    However, many promotional popup screens slowed the process down.</td>
+                            </tr>
+                            <tr>
+                                <td style="border: 1px solid #000; padding: 8px;">Task 3</td>
+                                <td style="border: 1px solid #000; padding: 8px;">31 clicks<br>(4 from Name)<br>(7 from
+                                    Scrolls)</td>
+                                <td style="border: 1px solid #000; padding: 8px;">46 seconds</td>
+                                <td style="border: 1px solid #000; padding: 8px;">It was straightforward to understand,
+                                    but
+                                    the unresponsive screen made the task more frustrating and added more clicks than
+                                    necessary. A better way to scroll through items could use an interactive button
+                                    instead
+                                    of dragging a finger across the large screen.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>
+                    We then created an initial pen-and-paper lo-fi prototype of the customer interface. A quick user
+                    study
+                    with another project team showed that the <strong>popup dialog and checkout view</strong> were
+                    appealing,
+                    while the prototype needed <strong>individual add-on pricing, an order-complete page, and a visible
+                        cart
+                        during ordering</strong>. We used this feedback to refine the prototype, improving the checkout
+                    and
+                    ordering flow to address those missing details and make the interface easier to understand.
+                </p>
+                <div style="display: flex; gap: 10px; align-items: flex-start;">
+                    <img src="assets/boba_paper1.jpeg" alt="Lo-fi prototype of the kiosk interface" width="300px">
+                    <img src="assets/boba_paper2.jpeg" alt="Lo-fi prototype of the kiosk interface with a pop-up"
+                        width="300px">
+                </div>
+
+                <p>
+                    After refining the lo-fi prototype, we moved into MVP development by connecting the React frontend,
+                    Express backend, and PostgreSQL database. We created REST APIs for retrieving menu information and
+                    submitting orders, then used them to build the customer kiosk, cashier POS, manager, inventory,
+                    employee,
+                    and kitchen views. The kiosk supported menu browsing and cart interactions, while the cashier view
+                    allowed employees to enter and submit orders. The manager interface included CRUD functionality for
+                    menu items, along with views for inventory and employee information.
+                    <br><br>
+                    We deployed the application on Render and tested the complete flow from the interface through the
+                    API
+                    to the database. This helped us verify that menu data, orders, and management actions were
+                    functioning
+                    across the system rather than only within separate components. We also began experimenting with the
+                    OpenAI API to explore a drink recommendation feature and determine how external APIs could be
+                    integrated
+                    into the existing application.
+                </p>
+                <img src="assets/bobashop_apagefromsprint1mvp.png" alt="MVP kiosk interface with menu and cart"
+                    width="300px">
+            </div>
+
+            <div class="ProjSection">
+                <h2>Sprint 2: Accessibility & Usability</h2>
+                <p>
+                    In Sprint 2, we expanded the MVP and focused on major UI improvements. We implemented Google OAuth,
+                    translation, text-to-speech, font scaling, high-contrast modes, and more intuitive kiosk and cashier
+                    flows.
+                    <br><br>
+                    The sprint work included:
+                </p>
+                <ul>
+                    <li>Cashier and kiosk UI design improvements.</li>
+                    <li>Manager reports and order history.</li>
+                    <li>Text-to-speech and Google translation.</li>
+                    <li>Improved kiosk category navigation and menu images.</li>
+                    <li>Initial testing of external APIs.</li>
+                </ul>
+                <p>
+                    The sprint was especially focused on accessibility: big buttons, high contrast, scalable text, clear
+                    labels, and in-browser translation made the system easier to use across personas.
+
+                    In order to ensure a positive user eperience with our current prototype before moving into our final
+                    sprint,
+                </p>
+
+                <ul>
+                    <li>For Maria, we emphasized clear labels and highly
+                        visible actions, such as the bright and prominent “Place Order” button, so she could navigate
+                        the kiosk
+                        with
+                        less confusion.</li>
+                    <li> For Lea, we kept related controls close together and reduced the ordering flow
+                        to
+                        approximately three to six button presses, minimizing unnecessary movement.</li>
+                    <li> For Vishnu, we
+                        focused
+                        on responsive layouts whose elements dynamically scale with the window dimensions, making the
+                        interface easier to magnify and read.
+                    </li>
+                </ul>
+                <br>
+                We also began integrating Google Translate for English-to-Spanish communication, contrast
+                adjustment,
+                text-to-speech, and font scaling into the kiosk. We tested these accessibility considerations
+                through
+                the deployed customer interface and used the results to prioritize which features needed further
+                refinement in Sprint 3.
+                For these key features, we grouped them into a single accessibility menu that could be accessed from the
+                kiosk and cashier views. This allowed users to easily adjust the interface to their needs without
+                disrupting the main ordering flow.
+                </p>
+
+                <img src="assets/boba_accessibility.png" alt="Kiosk page, displaying accessibility features"
+                    width="300px">
+
+                <p>As can be seen in our sprint 2 MVP screenshot of the kiosk page above, we have a clear, actionable
+                    "Submit Order"" button, bold and readable text throughout the page, large card icons that are close
+                    to each other to allow for visibility and mobility, n accessibility features bar in the top right,
+                    grouped together allowing for contrast adjustment and font scaling, and translation at the botom of
+                    the screen.</p>
+
+            </div>
+
+            <div class="ProjSection">
+                <h2>Sprint 3: Refinement & Pain Points</h2>
+                <p>
+                    Sprint 3 was centered on field usability tests, bug fixes, and final polish. We used the feedback to
+                    fix specific pain points in the kiosk, cashier, kitchen, and manager views.
+                </p>
+                <ul>
+                    <li>Reset kiosk scrolling after moving between customization screens.</li>
+                    <li>Reorder customization options to reduce misclicks.</li>
+                    <li>Add clear-all, edit, and quantity controls to the cart.</li>
+                    <li>Combine accessibility features into a cohesive menu in one spot.</li>
+                    <li>Improve cashier button size and reduce unnecessary navigation.</li>
+                    <li>Add search to long manager lists and better employee status to kitchen orders.</li>
+                </ul>
+                <p>
+                    We also completed stretch goals:
+                </p>
+                <ul>
+                    <li>Customer rewards and authentication.</li>
+                    <li>Weather-based recommendations and an OpenAI drink quiz.</li>
+                    <li>Contrast adjustment and improved menu presentation.</li>
+                    <li>Rearranged kiosk customizations and drinks by ID with correct defaults.</li>
+                    <li>Current-drink display in the cashier view and an order confirmation page.</li>
+                    <li>Worker names and cancel/undo controls in the kitchen view.</li>
+                </ul>
+                <p>
+                    These refinements helped turn a functional MVP into a more complete and polished product.
+                </p>
+
+                <p>
+                    We conducted a kiosk usability study with pre-study questions, task-based observation, a post-study
+                    survey, and an interview. Participants ordered items, removed items, navigated back, changed
+                    toppings,
+                    and placed an order while we measured ease, usability, aesthetics, and feature completeness.
+                    <br><br>
+                    The pre-study questions covered how often participants used restaurant kiosks, their comfort level,
+                    frustrations, liked features, and expectations. The post-study survey rated ease for each task and
+                    the
+                    overall usability, aesthetics, and feature set. The interview asked which tasks were easiest or
+                    hardest,
+                    which features felt missing, and what participants would change.
+                    <br><br>
+                    The feedback was specific:
+                </p>
+                <ul>
+                    <li>“Add a way to organize the toppings.”</li>
+                    <li>“Mostly yes” for expected features, “but a confirmation screen would have been nice.”</li>
+                </ul>
+                <p>
+                    Our takeaways were to improve categorical organization, make customization options more logical,
+                    show the current drink while it is being built, and add a clear order confirmation screen.
+                    Participants
+                    also described the flow as good overall, which helped us preserve the parts of the experience that
+                    were
+                    already working.
+                </p>
+
+                <h3>Final Interface Gallery</h3>
+                <p>Explore the completed customer, cashier, and management experiences.</p>
+                <div class="boba-carousel" role="region" aria-roledescription="carousel"
+                    aria-label="7tea3 interface screenshots">
+                    <div class="boba-gallery" tabindex="0" aria-label="Scrollable interface screenshot gallery">
+                        <figure>
+                            <img src="assets/boba_home.png" alt="7tea3 customer home page">
+                            <figcaption><strong>Customer Home</strong> — A welcoming entry point to the boba ordering
+                                experience.</figcaption>
+                        </figure>
+                        <figure>
+                            <img src="assets/boba_kiosk.png" alt="7tea3 customer kiosk interface">
+                            <figcaption><strong>Customer Kiosk</strong> — Large controls and clear navigation support
+                                independent ordering.</figcaption>
+                        </figure>
+
+                        <figure>
+                            <img src="assets/boba_menu.png" alt="7tea3 boba menu interface">
+                            <figcaption><strong>Menu</strong> — Categorized drinks and menu items make browsing
+                                straightforward.</figcaption>
+                        </figure>
+                        <figure>
+                            <img src="assets/boba_poscashier.png" alt="7tea3 cashier point-of-sale interface">
+                            <figcaption><strong>Cashier POS</strong> — A streamlined point-of-sale view for quick order
+                                entry.</figcaption>
+                        </figure>
+                        <figure>
+                            <img src="assets/boba_managemenu.png" alt="7tea3 manager menu management interface">
+                            <figcaption><strong>Manage Menu</strong> — Managers can maintain menu items and
+                                availability.</figcaption>
+                        </figure>
+                        <figure>
+                            <img src="assets/boba_managerreport.png" alt="7tea3 manager reports interface">
+                            <figcaption><strong>Manager Reports</strong> — Sales and performance data support store
+                                oversight.</figcaption>
+                        </figure>
+                    </div>
+                    <div class="boba-carousel__controls">
+                        <button class="boba-carousel__arrow boba-carousel__previous" type="button"
+                            aria-label="Previous screenshot">‹</button>
+                        <button class="boba-carousel__arrow boba-carousel__next" type="button"
+                            aria-label="Next screenshot">›</button>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="ProjSection">
+                <h2 class="prompt">Demo Video</h2>
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/b0M5-BpVZrk"
+                    title="YouTube video player" frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+
         </div>
 
         <div class="ProjSection">
-            <h2 class="prompt">Demo Video</h2>
-            <iframe width="560" height="315" src="https://www.youtube.com/embed/b0M5-BpVZrk?si=KuZOqaqpAfTtUvxY"
-                title="YouTube video player" frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            <h2>Reflection</h2>
+            <p>
+                This project was an amazing, hands-on experience that allowed me to practice working with a team,
+                organize and document work in an agile environment, and practice developing and turning product
+                requirements into interative, technical implementation. I've experienced the value of documentation,
+                and the value of human insight. As someone interested in both the design and development aspects of
+                the work that I do, this project was a great opportunity to practice both, and to see how they can
+                work together to create a better product with real-world implementation.<br> By studying actual
+                boba-shop management systems, getting feedback from real users, and designing with personas in mind,
+                we were able to create a product that was not only functional, but also accessible and usable for a
+                wide range of users. This project has reinforced my belief in the importance of user-centered design
+                and the value of collaboration in creating meaningful experiences while expanding my skillset and
+                techstack with SQL and React.
+            </p>
+
+            <p>CSCE 331 - Software Engineering with Dr. Paul Taele <br> Abhinav Akavaram, Raj Nallanthighal, Avi Kumar,
+                Ethan
+                Ma,
+                Bhavana Venkatesh, Zayna Sayyed
+            </p>
         </div>
+
 
         <br><br>
         <center>

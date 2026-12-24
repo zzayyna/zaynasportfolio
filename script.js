@@ -237,6 +237,49 @@ if (projectSections.length) {
     });
 }
 
+const bobaGallery = document.querySelector('.boba-gallery');
+
+if (bobaGallery) {
+    const bobaCarousel = bobaGallery.closest('.boba-carousel');
+    const previousButton = bobaCarousel?.querySelector('.boba-carousel__previous');
+    const nextButton = bobaCarousel?.querySelector('.boba-carousel__next');
+    const slides = Array.from(bobaGallery.querySelectorAll('figure'));
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    slides.forEach((slide, index) => {
+        slide.setAttribute('role', 'group');
+        slide.setAttribute('aria-roledescription', 'slide');
+        slide.setAttribute('aria-label', `${index + 1} of ${slides.length}`);
+    });
+
+    function updateCarouselButtons() {
+        const maximumScroll = bobaGallery.scrollWidth - bobaGallery.clientWidth;
+        if (previousButton) {
+            previousButton.disabled = bobaGallery.scrollLeft <= 1;
+        }
+        if (nextButton) {
+            nextButton.disabled = bobaGallery.scrollLeft >= maximumScroll - 1;
+        }
+    }
+
+    function moveCarousel(direction) {
+        const slide = bobaGallery.querySelector('figure');
+        const gap = parseFloat(window.getComputedStyle(bobaGallery).columnGap) || 0;
+        const distance = slide ? slide.getBoundingClientRect().width + gap : bobaGallery.clientWidth;
+
+        bobaGallery.scrollBy({
+            left: direction * distance,
+            behavior: reduceMotion.matches ? 'auto' : 'smooth'
+        });
+    }
+
+    previousButton?.addEventListener('click', () => moveCarousel(-1));
+    nextButton?.addEventListener('click', () => moveCarousel(1));
+    bobaGallery.addEventListener('scroll', updateCarouselButtons, { passive: true });
+    window.addEventListener('resize', updateCarouselButtons);
+    updateCarouselButtons();
+}
+
 /* Toggle reveal classes only when elements cross the reveal threshold. */
 const revealElements = document.querySelectorAll('.revealUpward, .revealLeft, .revealRight');
 

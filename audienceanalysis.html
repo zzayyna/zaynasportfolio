@@ -28,19 +28,242 @@
             <a href="index.html#contact">CONTACT</a>
         </nav>
     </center>
-    <br><br><br><br><br>
+    <br><br><br>
 
-    <div class="ProjSection">
-        <h1>Audience RomCom Reviews Analysis</h1>
-        <p>This page is under development!</p>
-        <a target="_blank"
-            href="https://docs.google.com/presentation/d/1J0rgLilMvRgreTWG1O95uPH2IQgS2tOps8ZhHSDTxwc/edit?usp=sharing">
-            <p>Check out the presentation</p>
-        </a>
-        <br><br>
-        <a target="_blank" href="https://github.com/zzayyna/kwkdatascience_romcomanalysis">
-            <p>and the code on GitHub!</p>
-        </a>
+    <div class="projTitle">
+        <div class="inner">
+            <br><br><br><br>
+            <h1>RomCom Audience Analysis</h1>
+            <p>Data Science Project<br>
+                Role: Solo Analyst<br>
+                Jul 2025 - Aug 2025</p>
+        </div>
+        <img src="assets/romcomsentiment.png" alt="Romcom sentiment analysis graph cover photo" width="600">
+    </div>
+
+    <div class="skills">
+        <h2>Skills</h2>
+        <div class="skillItem">
+            Data Analysis
+        </div>
+        <div class="skillItem">
+            Data Visualization
+        </div>
+        <div class="skillItem">
+            Sentiment Analysis
+        </div>
+        <div class="skillItem">
+            Python </div>
+        <div class="skillItem">
+            Natural Language Processing
+        </div>
+        <div class="skillItem">
+            Web Scraping
+        </div>
+        <div class="skillItem">
+            Pandas </div>
+        <div class="skillItem">
+            beautifulsoup4 </div>
+        <div class="skillItem">
+            Matplotlib </div>
+        <br><br><br>
+    </div>
+
+    <div class="project-body">
+        <br><br><br>
+        <div class="ProjSection">
+            <h2>Project Description</h2>
+            <p>
+                This project examines how viewer attitudes toward <em>How to Lose a Guy in 10 Days</em> have changed
+                over time. I collected online reviews from different periods and analyzed both their sentiment and
+                language to understand how audience responses evolved.
+                <br><br>
+                The central question was: <strong>How and why has viewer attitude changed over time toward this
+                    rom-com?</strong> The analysis focuses especially on the words audiences use, because changes in
+                vocabulary reveal more than a simple positive or negative score alone.
+            </p>
+        </div>
+
+        <div class="ProjSection">
+            <h2>The Question</h2>
+            <p>
+                While looking at the overview page on the film, I noticed a significant difference in the score from
+                Lettboxd vs Rotten Tomoatoes. The score was a 48% on Rotten Tomatoes and 78% on Letterboxd.I wanted to
+                understand why. I wanted to understand whether audience
+                opinion
+                of the film had changed,
+                and whether that change came
+                from the movie itself or from the culture of reviewing it. The analysis compares old reviews from
+                2009-2012, middle reviews from 2013-2016, and newer reviews from 2017-2025.
+            </p>
+        </div>
+
+        <div class="ProjSection">
+            <h2>Web Scraping and Data Collection</h2>
+            <p>
+                I used Selenium to collect review data from Rotten Tomatoes and BeautifulSoup to collect review data
+                from Letterboxd. For each review, I gathered the review text and the year it was posted, then used
+                Pandas
+                to save the results into CSV files.
+            </p>
+            <ul>
+                <li>Approximately 400 reviews from each period</li>
+                <li>Old reviews: 2009-2012</li>
+                <li>Middle reviews: 2013-2016</li>
+                <li>New reviews: 2017-2025</li>
+            </ul>
+            <p>
+                I used generative AI for help with portions of the Selenium process and a YouTube tutorial for guidance
+                with BeautifulSoup.
+            </p>
+            <p>Initially, I had planned to stick to one platform for data collection, docusing on a comparison of old
+                Rotten Tomatoes reviews with newer ones on the same platform. However, the webpage does not allow the
+                user to filter by date, meaning lazy loading was the only way to reach older reviws. I had developed a
+                script that scrapes and clicks load more, however, at a certain point, there would be a timeout, and
+                everything would crash. I resorted to asking for help through Kode With Klossy, as they had office hours
+                for anyone in the Data Science compeition. I presented my attempts, using beauiulsoup and then resorting
+                to selenium, but unfortuanely, their suggestions did not work.<br><br> As a workaround, I decided to use
+                th
+                eoldest reviws I could find from Rotten Tomoatoes and scrape newer ones from Leterboxd. however, I could
+                not use the same script I had developed for Letterboxd as it is a JavaScript based website while Rotten
+                Tomatoes is HTML based. So once my two scripts were complete and finished running, I could analyze the
+                sentiment trends across platforms.</p>
+        </div>
+
+        <div class="ProjSection">
+            <h2>Analysis</h2>
+            <p>
+                I used NLTK's VADER sentiment analyzer to measure the positive, negative, and neutral tone of each
+                review. I created word clouds with the <code>wordcloud</code> library and visualized sentiment trends
+                with Matplotlib.
+            </p>
+            <p>
+                Before analysis, I cleaned the review text by removing stop words such as "the" and "and,"
+                lemmatizing words, translating reviews into English as there were several reviews in other languages,
+                and removing duplicate reviews as Rotten Tomatoes tended to have many. Once the reviews were cleaned, I
+                selected about 1000 from each platform to ensure a fair comparison. These steps made
+                the language patterns easier to compare across periods.
+            </p>
+
+        </div>
+
+        <div class="ProjSection">
+            <h2>Sentiment Results & Insights</h2>
+            <p>The data yielded was as such:<br>
+                <br>Avg Old Sentiment: 0.4021365122615804
+                <br>Avg Middle Sentiment: 0.482836750483559
+                <br>Avg New Sentiment: 0.42912043596730237
+            </p>
+            <img src="assets/kwk_sentimentovertime-graph.png"
+                alt="Sentiment over time graph for How to Lose a Guy in 10 Days reviews" width="600">
+            <p>
+                The sentiment graph shows a <strong>"Nostalgia Peak"</strong> pattern from 2013-2017. This period also
+                reflects the <strong>Letterboxd Effect</strong>: as the platform grew, more people began writing and
+                sharing reviews in a distinct online-film-community style.
+            </p>
+            <p>
+                The broader change is connected to cultural evolution and a generational shift. As the film became an
+                older, familiar part of the rom-com canon, audiences increasingly treated it as a comfort movie and
+                time capsule rather than a current release.
+            </p>
+            <p>
+                For future film analysis, this project suggests that a movie can serve as a benchmark for how the genre
+                has changed. It also shows that audience attitude can reflect both the film and the reviewing culture
+                surrounding it.
+            </p>
+        </div>
+
+        <div class="ProjSection">
+            <h2>Word Cloud Results & Insights</h2>
+            <p>
+                The word clouds reveal a clear shift in the way audiences discuss the movie:
+            </p>
+            <ul>
+                <li><strong>Old reviews:</strong> Focused on basic enjoyment and immediate reactions.</li>
+                <li><strong>Middle reviews:</strong> Maintained positive sentiment while adding more analysis.</li>
+                <li><strong>New reviews:</strong> Shifted dramatically toward analytical language.</li>
+            </ul>
+            <p>
+                The movement from words such as <strong>"funny"</strong> to <strong>"character"</strong> suggests that
+                recent audiences prioritize character development and authentic relationship dynamics over comedic
+                situations or star chemistry.
+            </p>
+            <div style="display: flex; gap: 20px; align-items: flex-start;">
+                <div>
+                    <img src="assets/wordcloud_old.png" alt="Word cloud of old reviews for How to Lose a Guy in 10 Days"
+                        width="300">
+                    <p>Word cloud of old reviews</p>
+                </div>
+                <div>
+                    <img src="assets/wordcloud_middle.png"
+                        alt="Word cloud of middle reviews for How to Lose a Guy in 10 Days" width="300">
+                    <p>Word cloud of middle reviews</p>
+                </div>
+                <div>
+                    <img src="assets/wordcloud_new.png" alt="Word cloud of new reviews for How to Lose a Guy in 10 Days"
+                        width="300">
+                    <p>Word cloud of new reviews</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="ProjSection">
+            <h2>Overall Takeaways</h2>
+            <p>
+                Across the three periods, the conversation moves from <strong>uncritical enjoyment</strong> to
+                <strong>nostalgic appreciation</strong> and finally to <strong>analytical deconstruction</strong>.
+            </p>
+            <p>
+                This pattern indicates that the film has not simply become more or less popular. Instead, the way
+                audiences discuss it has changed. Recent criticism may be part of a broader shift toward more analytical
+                online reviewing, while the film continues to be valued by viewers who enjoy its classic rom-com style.
+            </p>
+        </div>
+
+        <div class="ProjSection">
+            <h2>Future Research</h2>
+            <p>
+                This project was intentionally small in scale: it focused on one movie, used a limited set of review
+                sites, and was completed within a short time frame. Website culture also acted as a confounding
+                variable,
+                because the language of a review may reflect the platform as much as the viewer's opinion.
+            </p>
+            <p>
+                Future research could analyze more rom-coms, collect more data across a wider range of years, and
+                compare
+                additional review sites. Expanding the dataset would help separate the effect of individual films from
+                larger changes in online review culture.
+            </p>
+        </div>
+
+        <div class="ProjSection">
+            <h2>Reflection</h2>
+            <p>
+                I initially expected the data to reveal a straightforward nostalgia story: more criticism in the past
+                because the rom-com style was common and predictable, followed by more positive reactions as it became a
+                classic comfort film and a time capsule.
+            </p>
+            <p>
+                Instead, the project revealed a stronger insight about movie-reviewing culture and the shift in online
+                reviewing habits. The data shows recent criticism, but audience reaction ultimately depends on personal
+                taste. A lot of us still miss this classic rom-com style, and the changing language around the film
+                reflects both that affection and a more analytical generation of reviewers.
+            </p>
+            <p>
+                In addition, the many obstacles that arose during this project was quite frustrating in the moment, but
+                was incredibly valuable hands-on practice using thes new tools, and allowed me to learn to adapt quickly
+                and be flexible in my approach to problem solving. I learned that even when a project doesn't go as
+                planned, it can still yield valuable insights and learning experiences.
+            </p>
+        </div>
+
+        <div class="ProjSection">
+            <h2>Project Video</h2>
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/iTI2B2esSpE?si=C_rNLrzoW3EO3QVY"
+                title="YouTube video player" frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
     </div>
 
     <br><br>
